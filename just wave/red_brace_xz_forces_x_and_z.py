@@ -26,8 +26,9 @@ m = span / rise
 
 T = 2 * np.pi / omega
 
-# Brace rises in +x.
-# x = 0 at the SWL crossing, so x = m*z.
+# Origin: front-left column at SWL.
+# Brace rises from (x, z) = (0, -35) to (30, +7) m.
+# Therefore x = m*(z + 35); its SWL crossing is at x = 25 m.
 #
 # Drag:
 #   Both u and w are included from -35 m to +6 m.
@@ -40,6 +41,10 @@ T = 2 * np.pi / omega
 # ---------- DEPTH AND TIME GRIDS ----------
 z_lower = np.linspace(z_min, z_swl, 4001)
 z_upper = np.linspace(z_swl, z_crest, 2001)
+
+# Global x-coordinates along the brace; depth grids are unchanged.
+x_lower = m * (z_lower + 35.0)
+x_upper = m * (z_upper + 35.0)
 
 t_list = np.linspace(0, T, 8000, endpoint=False)
 
@@ -69,7 +74,7 @@ Fi_z = np.zeros(t_list.size)
 for i, t in enumerate(t_list):
 
     # ----- BELOW SWL: -35 m TO 0 m -----
-    theta_lower = omega * t - k * m * z_lower
+    theta_lower = omega * t - k * x_lower
 
     u_lower = B * cosh_lower * np.sin(theta_lower)
     w_lower = B * sinh_lower * np.cos(theta_lower)
@@ -84,7 +89,7 @@ for i, t in enumerate(t_list):
     an_lower = ax_lower * s - az_lower * c
 
     # ----- ABOVE SWL: 0 m TO +6 m -----
-    theta_upper = omega * t - k * m * z_upper
+    theta_upper = omega * t - k * x_upper
 
     u_upper = B * cosh_upper * np.sin(theta_upper)
     w_upper = B * sinh_upper * np.cos(theta_upper)
@@ -217,7 +222,7 @@ print_total_contributions(
 
 print("\nTOTAL is maximised after adding forces at each time.")
 print("It is NOT the sum of separate drag and inertia maxima.")
-print("Phase means omega*t at the reference position x = 0.")
+print("Phase means omega*t at the front-left-column origin (x=0, z=0).")
 
 
 # ---------- PLOTS ----------
