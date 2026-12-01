@@ -1,8 +1,8 @@
 # Q1(d): Wave and current
 
-The eight checked wave-and-current scripts, with clear filenames. Their calculation contents are unchanged from the versions used for the separate drag and inertia results on 15 November 2026. The corrected red-diagonal origin is included.
+The eight wave-and-current member scripts used for the report's Table 7. All separate extrema were rechecked against the 30 November draft on 1 December 2026. The corrected global red-diagonal origin is included.
 
-**Result status:** report the separate drag and inertia extrema. The scripts still calculate and plot simultaneous totals as working calculations, but those total-force maxima and their phases/times remain provisional. They have been left blank in the Word and PDF results tables pending assessment of a consistent wetting/integration treatment.
+**Result status:** report the separate drag and inertia extrema. The scripts still calculate and plot simultaneous totals as working calculations, but those total-force maxima and their phases/times remain provisional. They are omitted from the report-facing summary pending assessment of a consistent wetting/integration treatment.
 
 ## Files
 
@@ -53,3 +53,10 @@ The origin is at the front-left column at SWL; +x follows the waves and current,
 These are the preserved fixed, component-specific limits, not an instantaneous moving wetted boundary. Linear kinematics are continued directly above SWL where specified.
 
 Wave-current reference: [Thomas (1981), Wave-current interactions: an experimental and numerical study. Part 1. Linear waves](https://doi.org/10.1017/S0022112081000839).
+
+
+## Reproduce the report tables
+
+From the repository root, run `python part1_results.py --case wave-current` for Table 7 signed extrema and the explicit Table 6 KC diagnostics. Run `python verify_part1.py` to compare all Part 1 entries with the 30 November draft. All wave-current entries agree at the printed precision. [PART1_CHECK.md](../PART1_CHECK.md) gives the row-to-script mapping, actual numerical grids, limits and model limitations.
+
+The report's wave-current KC diagnostics use nominal T=10 s and the oscillatory normal amplitude, excluding the steady current. The force histories use the saved omega=0.628 rad/s and cover 2*pi/omega.

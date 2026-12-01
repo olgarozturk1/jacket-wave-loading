@@ -6,17 +6,28 @@ Python calculations and an interactive jacket structure viewer developed for our
 
 ## Waves only: Q1(a) and Q1(b)
 
-The eight wave-only member scripts are in **[just wave](just%20wave/README.md)**. Their calculations are unchanged by this folder move. Run `python part1_results.py` from the repository root for the existing summary of wave-only and current-only results.
+The eight wave-only member scripts are in **[just wave](just%20wave/README.md)**. Run `python part1_results.py --case wave` for the separate drag/inertia peak magnitudes and KC diagnostics used in the report.
 
 ## Q1(d): Wave and current
 
 The eight checked wave-and-current scripts are in **[wave and current](wave%20and%20current/README.md)**. They include the corrected red-diagonal origin and preserve the agreed integration limits. See that folder for the script list and Spyder instructions.
 
-**Current reporting status:** total-force maxima and their associated phases/times remain provisional working outputs. The report retains separate drag and inertia results and leaves total columns blank pending assessment.
+**Reporting status:** the final Part 1 tables report separate drag and inertia extrema. Total-force maxima and their phases/times in individual scripts remain provisional working outputs because of the component-specific integration limits. They are omitted from the report-facing summary.
 
 ## Checked results for Part 1
 
-Run `python part1_results.py` for one table of the wave-force results and the current-only forces. [The Part 1 check](PART1_CHECK.md) lists updated totals and phases, small rounding differences from the comparison document, and the remaining KC-definition issue. `part1c_current_only.py` calculates the four current-only cases separately.
+**Checked 1 December 2026:** all 16 member scripts reproduce the latest draft's Tables 3–7 to their displayed precision. The check includes 75 force/KC entries. [The Part 1 check](PART1_CHECK.md) maps every report row to its script and documents the actual limits, coordinates, numerical grids and limitations.
+
+From the repository root:
+
+```sh
+python part1_results.py
+python verify_part1.py
+```
+
+The first command runs wave-only, current-only and wave-current calculations without opening plots. The second compares the calculated results with the draft and saves [measured results and source hashes](results/part1_verified.json). Use `--case wave`, `--case current` or `--case wave-current` on the summary to select one section. `--json output.json` also saves its results. `part1c_current_only.py` calculates the four nonzero current-only cases separately.
+
+For Part 2's whole-jacket search, use the separate [jacket-load-explorer repository](https://github.com/olgarozturk1/jacket-load-explorer). Do not add the individual Part 1 maxima to estimate a simultaneous jacket maximum.
 
 ## Naming convention
 
@@ -57,7 +68,7 @@ python "just wave/yellow_brace_yz_force_y_from_w.py"
 python "just wave/yellow_brace_yz_force_z_from_w.py"
 ```
 
-Results appear in the console and plots open in a window. Functions return N; tables and plots generally use kN. Total force means drag plus inertia at the same instant, followed by a search for the maximum.
+Results appear in the console and plots open in a window. Functions return N; tables and plots generally use kN. In the individual scripts, working total force means drag plus inertia at the same instant, followed by a search for the maximum. Those mixed-limit totals are not the assessed separate maxima in the report.
 
 `index.html` is the standalone viewer: download it and open it in a browser. Its sliders illustrate velocity and force projections; they do not calculate wave-load maxima.
 
@@ -77,17 +88,16 @@ With alpha = atan(42/30) = 54.4623 degrees, the positive unit normal for the fro
 - `Fz_from_w = Fn_from_w * cos(alpha)` (vertical, along z).
 - `Fx_from_w = 0` for this normal-force contribution.
 
-The positive y and z peaks of each force term occur together because they are positive constant multiples of the same signed normal force. Drag, inertia and total have different peak phases. Using the saved parameters at x = 0, with w-drag integrated to SWL and vertical-acceleration inertia to the crest:
+The positive y and z peaks of each force term occur together because they are positive constant multiples of the same signed normal force. Drag and inertia have different peak phases. Using the saved parameters at x = 0, with w-drag integrated to SWL and vertical-acceleration inertia to the crest:
 
 | Force caused by w | Maximum +y (kN) | Maximum +z (kN) | Local phase (degrees) |
 | --- | ---: | ---: | ---: |
 | Drag | 28.49 | 20.35 | 0.00 |
 | Inertia | 20.29 | 14.49 | 270.00 |
-| Total at the same instant | 32.10 | 22.93 | 339.14 |
 
-The separate scripts plot y and z individually and print the simultaneous drag/inertia values at maximum total. Their signs match the falling-y front brace in the viewer.
+The separate scripts plot y and z individually; their signs match the falling-y front brace in the viewer. At crest phase 90 degrees, inertia is **negative** in both directions. Equal positive peaks in this fixed-limit sweep occur at the trough, where the +6 m inertia cutoff includes water above the instantaneous surface. The report's magnitude notation does not remove this fixed-limit approximation.
 
-**Phase reference:** the red x-z script still sets x=0 at the brace SWL crossing, so its reference phase differs from the viewer's origin.
+**Phase reference:** both red-diagonal scripts now use the front-left-column origin: `x=(30/42)*(z+35)`. Their SWL crossing is at x=25 m, not x=0. The reference phase is `phi=omega*t` at the global origin, and local phase is `theta=phi-k*x`. Shifting the origin changes reported reference phases, not full-cycle force maxima.
 
 ### Separate-component drag assumption
 
@@ -111,3 +121,4 @@ The viewer demonstrates geometry and illustrative velocity/force components. Its
 ## Working together
 
 Create a branch for a change, explain which assumptions or parameters changed, and compare results using the same coordinates, surface treatment and force component before merging.
+

@@ -1,0 +1,981 @@
+{
+  "checked_at_utc": "2026-12-01T01:44:02.579920+00:00",
+  "report": "Loading_Coursework_Group_Draft (1).pdf, 30 November 2026 version, Tables 3\u20137",
+  "units": "Forces in kN; KC dimensionless",
+  "model_status": "Prescribed component-specific fixed limits; totals are not verified report results",
+  "zero_load_cases": "Beam along x: Fx; column: Fz; upper-beam components. Zero by axial-force/wetting exclusions, not separate numerical runs.",
+  "source_sha256": {
+    "just wave/beam_along_x_force_z_from_w.py": "d63e64ba318e7e4912592a03ab4b32a15860a765144f18bb8dc8c2c963fc6ac5",
+    "just wave/beam_along_y_force_x_from_u.py": "cd9d5cc5129ee11a67f4ccc31ed0878dc6e7a98e765e726f72d231636f700d0e",
+    "just wave/beam_along_y_force_z_from_w.py": "6ee99cc60618a4715e06c315a31301dbd19d571973fc6946d024ce8ff5b13530",
+    "just wave/red_brace_xz_forces_x_and_z.py": "fc9049ab9a7e63bd58afa1876bc321ecf740ee68cb78e8a7070299d9e0942b2a",
+    "just wave/vertical_column_force_x_from_u.py": "a3c27172a6808356f91b8aaf2994415c84538fdd96b8767319de310f50acff5c",
+    "just wave/yellow_brace_yz_force_x_from_u.py": "2f20f11a6971ff54c34310642bdaa09b765a93e9e4afb94c8a64aaa3541094dc",
+    "just wave/yellow_brace_yz_force_y_from_w.py": "d93ded2a9387dc7b7ed2ce9d84832d04140cc100fa8a0f65214f1cf6bedc930e",
+    "just wave/yellow_brace_yz_force_z_from_w.py": "cb60abc6888d3730d3ec90b3f20dcbb6a8a2db47b6382cd4269a66d4aefaeeef",
+    "part1_results.py": "b17c246ee820ff16e279aab4619e10879870b739c7b460e687aa8dd5a6f7f436",
+    "part1c_current_only.py": "30864a70dc2dac935cb45240186ef3a1f552e01a310b441a5847e15fa9b4d047",
+    "wave and current/beam_along_x_force_z_from_w.py": "a78b62c2e9c83ecc3e3ae0fe350c57e6fd21f2f9f2a12d514845e7fcc9d9b3fa",
+    "wave and current/beam_along_y_force_x_from_u.py": "d8bcd0011f826e61ca72966433d803fc9edfa2a30bb339848c116ae87a8a6ae6",
+    "wave and current/beam_along_y_force_z_from_w.py": "75f1a80a39f5f2677397c466643ed7ca934c44ff6dd83c3c176bd3ed78b9490a",
+    "wave and current/red_diagonal_xz_forces_x_and_z.py": "e83ab67d35d346e8fa15205c4fffb61e6914910b23603199fea2c67f13b1c266",
+    "wave and current/vertical_column_force_x_from_u.py": "80b9f01a3868ef96546727d4ddf9142b3575e39b72ea6ec464de1cc7333ce865",
+    "wave and current/yellow_diagonal_yz_force_x_from_u.py": "215db5c3650eb7cddc4809c2444238dce162dec43fbf6505b350e9762f922ead",
+    "wave and current/yellow_diagonal_yz_force_y_from_w.py": "edbf86bffaa929599a08661a8f931ba246a1e597378972f8c778fb306c3e7097",
+    "wave and current/yellow_diagonal_yz_force_z_from_w.py": "9d4cc0b74e4058ff3882e09c52900934480c99bf4c2aac4009e8a222989dc4c8"
+  },
+  "results": {
+    "wave": [
+      {
+        "key": "column_fx",
+        "member": "Column Fx",
+        "file": "just wave/vertical_column_force_x_from_u.py",
+        "phase_samples": 20001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 835.9143608249798,
+        "drag_min_kn": -835.9143608249798,
+        "drag_abs_max_kn": 835.9143608249798,
+        "inertia_max_kn": 567.0558027029201,
+        "inertia_min_kn": -567.0558027029201,
+        "inertia_abs_max_kn": 567.0558027029201
+      },
+      {
+        "key": "beam_y_fx",
+        "member": "Beam along y: Fx",
+        "file": "just wave/beam_along_y_force_x_from_u.py",
+        "phase_samples": 20001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 75.08703180883006,
+        "drag_min_kn": -75.08703180883006,
+        "drag_abs_max_kn": 75.08703180883006,
+        "inertia_max_kn": 69.23312085502091,
+        "inertia_min_kn": -69.23312085502091,
+        "inertia_abs_max_kn": 69.23312085502091
+      },
+      {
+        "key": "yellow_fx",
+        "member": "Yellow yz: Fx",
+        "file": "just wave/yellow_brace_yz_force_x_from_u.py",
+        "phase_samples": 8001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 249.57801892078794,
+        "drag_min_kn": -249.57801892078794,
+        "drag_abs_max_kn": 249.57801892078794,
+        "inertia_max_kn": 40.097897328277234,
+        "inertia_min_kn": -40.097897328277234,
+        "inertia_abs_max_kn": 40.097897328277234
+      },
+      {
+        "key": "red_fx",
+        "member": "Red xz: Fx",
+        "file": "just wave/red_brace_xz_forces_x_and_z.py",
+        "phase_samples": 8000,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 165.57473875757546,
+        "drag_min_kn": -165.57473875757552,
+        "drag_abs_max_kn": 165.57473875757552,
+        "inertia_max_kn": 28.33710530259252,
+        "inertia_min_kn": -28.33710530259252,
+        "inertia_abs_max_kn": 28.33710530259252
+      },
+      {
+        "key": "red_fz",
+        "member": "Red xz: Fz",
+        "file": "just wave/red_brace_xz_forces_x_and_z.py",
+        "phase_samples": 8000,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 118.26767054112534,
+        "drag_min_kn": -118.26767054112531,
+        "drag_abs_max_kn": 118.26767054112534,
+        "inertia_max_kn": 20.240789501851797,
+        "inertia_min_kn": -20.240789501851797,
+        "inertia_abs_max_kn": 20.240789501851797
+      },
+      {
+        "key": "beam_y_fz",
+        "member": "Beam along y: Fz",
+        "file": "just wave/beam_along_y_force_z_from_w.py",
+        "phase_samples": 20001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 3.366672339686133,
+        "drag_min_kn": -3.366672339686133,
+        "drag_abs_max_kn": 3.366672339686133,
+        "inertia_max_kn": 14.659928963800985,
+        "inertia_min_kn": -14.659928963800985,
+        "inertia_abs_max_kn": 14.659928963800985
+      },
+      {
+        "key": "beam_x_fz",
+        "member": "Beam along x: Fz",
+        "file": "just wave/beam_along_x_force_z_from_w.py",
+        "phase_samples": 8001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 2.937141011932572,
+        "drag_min_kn": -2.937141011932572,
+        "drag_abs_max_kn": 2.937141011932572,
+        "inertia_max_kn": 13.664381658052772,
+        "inertia_min_kn": -13.664381658052772,
+        "inertia_abs_max_kn": 13.664381658052772
+      },
+      {
+        "key": "yellow_fy",
+        "member": "Yellow yz: Fy",
+        "file": "just wave/yellow_brace_yz_force_y_from_w.py",
+        "phase_samples": 100001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 28.49094586728733,
+        "drag_min_kn": -28.490945839168457,
+        "drag_abs_max_kn": 28.49094586728733,
+        "inertia_max_kn": 20.292872822778264,
+        "inertia_min_kn": -20.292872822778264,
+        "inertia_abs_max_kn": 20.292872822778264
+      },
+      {
+        "key": "yellow_fz",
+        "member": "Yellow yz: Fz",
+        "file": "just wave/yellow_brace_yz_force_z_from_w.py",
+        "phase_samples": 100001,
+        "k_per_m": 0.043,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.628,
+        "drag_max_kn": 20.350675619490946,
+        "drag_min_kn": -20.35067559940604,
+        "drag_abs_max_kn": 20.350675619490946,
+        "inertia_max_kn": 14.49490915912733,
+        "inertia_min_kn": -14.49490915912733,
+        "inertia_abs_max_kn": 14.49490915912733
+      }
+    ],
+    "current": [
+      {
+        "member": "Vertical column",
+        "diameter_m": 4.0,
+        "wetted_length_m": 40.0,
+        "drag_n": 251904.0,
+        "inertia_n": 0.0,
+        "total_n": 251904.0
+      },
+      {
+        "member": "Horizontal beam along y",
+        "diameter_m": 2.0,
+        "wetted_length_m": 30.0,
+        "drag_n": 94464.0,
+        "inertia_n": 0.0,
+        "total_n": 94464.0
+      },
+      {
+        "member": "Yellow brace in y-z",
+        "diameter_m": 1.0,
+        "wetted_length_m": 43.01162633521313,
+        "drag_n": 67717.50450215956,
+        "inertia_n": 0.0,
+        "total_n": 67717.50450215956
+      },
+      {
+        "member": "Red brace in x-z",
+        "diameter_m": 1.0,
+        "wetted_length_m": 43.01162633521313,
+        "drag_n": 36487.7837837838,
+        "inertia_n": 0.0,
+        "total_n": 36487.7837837838
+      }
+    ],
+    "wave_current": [
+      {
+        "key": "column_fx",
+        "member": "Column Fx",
+        "file": "wave and current/vertical_column_force_x_from_u.py",
+        "phase_samples": 20001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 2052.422198423784,
+        "drag_min_kn": -190.92985419749115,
+        "drag_abs_max_kn": 2052.422198423784,
+        "inertia_max_kn": 545.4979858470616,
+        "inertia_min_kn": -545.4979858470616,
+        "inertia_abs_max_kn": 545.4979858470616
+      },
+      {
+        "key": "beam_y_fx",
+        "member": "Beam along y: Fx",
+        "file": "wave and current/beam_along_y_force_x_from_u.py",
+        "phase_samples": 20001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 398.95055536595737,
+        "drag_min_kn": -0.28646921657980695,
+        "drag_abs_max_kn": 398.95055536595737,
+        "inertia_max_kn": 74.26432477096412,
+        "inertia_min_kn": -74.26432477096412,
+        "inertia_abs_max_kn": 74.26432477096412
+      },
+      {
+        "key": "yellow_fx",
+        "member": "Yellow yz: Fx",
+        "file": "wave and current/yellow_diagonal_yz_force_x_from_u.py",
+        "phase_samples": 8001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 590.6914770506764,
+        "drag_min_kn": -58.692461003048734,
+        "drag_abs_max_kn": 590.6914770506764,
+        "inertia_max_kn": 38.17132146978266,
+        "inertia_min_kn": -38.17132146978266,
+        "inertia_abs_max_kn": 38.17132146978266
+      },
+      {
+        "key": "red_fx",
+        "member": "Red xz: Fx",
+        "file": "wave and current/red_diagonal_xz_forces_x_and_z.py",
+        "phase_samples": 8000,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 346.7882472410436,
+        "drag_min_kn": -49.60598831990374,
+        "drag_abs_max_kn": 346.7882472410436,
+        "inertia_max_kn": 26.732292014494032,
+        "inertia_min_kn": -26.732292014494032,
+        "inertia_abs_max_kn": 26.732292014494032
+      },
+      {
+        "key": "red_fz",
+        "member": "Red xz: Fz",
+        "file": "wave and current/red_diagonal_xz_forces_x_and_z.py",
+        "phase_samples": 8000,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 35.432848799931236,
+        "drag_min_kn": -247.70589088645968,
+        "drag_abs_max_kn": 247.70589088645968,
+        "inertia_max_kn": 19.09449429606716,
+        "inertia_min_kn": -19.09449429606716,
+        "inertia_abs_max_kn": 19.09449429606716
+      },
+      {
+        "key": "beam_y_fz",
+        "member": "Beam along y: Fz",
+        "file": "wave and current/beam_along_y_force_z_from_w.py",
+        "phase_samples": 20001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 3.46755032685319,
+        "drag_min_kn": -3.46755032685319,
+        "drag_abs_max_kn": 3.46755032685319,
+        "inertia_max_kn": 13.485829556845738,
+        "inertia_min_kn": -13.485829556845738,
+        "inertia_abs_max_kn": 13.485829556845738
+      },
+      {
+        "key": "beam_x_fz",
+        "member": "Beam along x: Fz",
+        "file": "wave and current/beam_along_x_force_z_from_w.py",
+        "phase_samples": 8001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 3.1374625680166424,
+        "drag_min_kn": -3.1374625680166424,
+        "drag_abs_max_kn": 3.1374625680166424,
+        "inertia_max_kn": 12.81400059363161,
+        "inertia_min_kn": -12.81400059363161,
+        "inertia_abs_max_kn": 12.81400059363161
+      },
+      {
+        "key": "yellow_fy",
+        "member": "Yellow yz: Fy",
+        "file": "wave and current/yellow_diagonal_yz_force_y_from_w.py",
+        "phase_samples": 100001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 25.226931331133855,
+        "drag_min_kn": -25.22693130623637,
+        "drag_abs_max_kn": 25.226931331133855,
+        "inertia_max_kn": 17.19322785216088,
+        "inertia_min_kn": -17.19322785216088,
+        "inertia_abs_max_kn": 17.19322785216088
+      },
+      {
+        "key": "yellow_fz",
+        "member": "Yellow yz: Fz",
+        "file": "wave and current/yellow_diagonal_yz_force_z_from_w.py",
+        "phase_samples": 100001,
+        "k_per_m": 0.03672575917955834,
+        "omega_rad_s": 0.628,
+        "sigma_rad_s": 0.5692387853127067,
+        "drag_max_kn": 18.01923666509561,
+        "drag_min_kn": -18.01923664731169,
+        "drag_abs_max_kn": 18.01923666509561,
+        "inertia_max_kn": 12.28087703725777,
+        "inertia_min_kn": -12.28087703725777,
+        "inertia_abs_max_kn": 12.28087703725777
+      }
+    ],
+    "kc_wave": [
+      {
+        "key": "column_horizontal",
+        "member": "Column horizontal",
+        "amplitude_m_s": 4.017644232386136,
+        "diameter_m": 4.0,
+        "period_s": 10.005072145190423,
+        "kc": 10.049205099682872
+      },
+      {
+        "key": "beam_horizontal",
+        "member": "Lower y-beam horizontal",
+        "amplitude_m_s": 1.4264918193976448,
+        "diameter_m": 2.0,
+        "period_s": 10.005072145190423,
+        "kc": 7.136076783798692
+      },
+      {
+        "key": "beam_vertical",
+        "member": "Lower beams vertical",
+        "amplitude_m_s": 0.30205584381505024,
+        "diameter_m": 2.0,
+        "period_s": 10.005072145190423,
+        "kc": 1.511045254622974
+      },
+      {
+        "key": "yellow_horizontal",
+        "member": "Yellow horizontal",
+        "amplitude_m_s": 4.017644232386136,
+        "diameter_m": 1.0,
+        "period_s": 10.005072145190423,
+        "kc": 40.19682039873149
+      },
+      {
+        "key": "yellow_w_normal",
+        "member": "Yellow w-normal",
+        "amplitude_m_s": 2.190105513933555,
+        "diameter_m": 1.0,
+        "period_s": 10.005072145190423,
+        "kc": 21.912163672484567
+      },
+      {
+        "key": "red_u_normal",
+        "member": "Red u-normal only",
+        "amplitude_m_s": 3.2692915872932886,
+        "diameter_m": 1.0,
+        "period_s": 10.005072145190423,
+        "kc": 32.70949819453347
+      },
+      {
+        "key": "red_combined_normal",
+        "member": "Red combined normal",
+        "amplitude_m_s": 3.9350768283362436,
+        "diameter_m": 1.0,
+        "period_s": 10.005072145190423,
+        "kc": 39.37072756437123
+      }
+    ],
+    "kc_wave_current": [
+      {
+        "key": "column_horizontal",
+        "member": "Column horizontal",
+        "amplitude_m_s": 3.79748928056844,
+        "diameter_m": 4.0,
+        "period_s": 10.0,
+        "kc": 9.493723201421101
+      },
+      {
+        "key": "beam_horizontal",
+        "member": "Lower y-beam horizontal",
+        "amplitude_m_s": 1.6881101208899796,
+        "diameter_m": 2.0,
+        "period_s": 10.0,
+        "kc": 8.440550604449898
+      },
+      {
+        "key": "beam_vertical",
+        "member": "Lower beams vertical",
+        "amplitude_m_s": 0.30654779981800095,
+        "diameter_m": 2.0,
+        "period_s": 10.0,
+        "kc": 1.5327389990900047
+      },
+      {
+        "key": "yellow_horizontal",
+        "member": "Yellow horizontal",
+        "amplitude_m_s": 3.79748928056844,
+        "diameter_m": 1.0,
+        "period_s": 10.0,
+        "kc": 37.974892805684405
+      },
+      {
+        "key": "yellow_w_normal",
+        "member": "Yellow w-normal",
+        "amplitude_m_s": 1.9851799402200605,
+        "diameter_m": 1.0,
+        "period_s": 10.0,
+        "kc": 19.851799402200605
+      },
+      {
+        "key": "red_u_normal",
+        "member": "Red u-normal only",
+        "amplitude_m_s": 3.0901441341473235,
+        "diameter_m": 1.0,
+        "period_s": 10.0,
+        "kc": 30.901441341473234
+      },
+      {
+        "key": "red_combined_normal",
+        "member": "Red combined normal",
+        "amplitude_m_s": 3.6728640275481523,
+        "diameter_m": 1.0,
+        "period_s": 10.0,
+        "kc": 36.728640275481524
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "entry": "wave/column_fx/drag_abs_max_kn",
+      "calculated": 835.9143608249798,
+      "reported": 835.91,
+      "absolute_difference": 0.004360824979812605,
+      "passed": true
+    },
+    {
+      "entry": "wave/column_fx/inertia_abs_max_kn",
+      "calculated": 567.0558027029201,
+      "reported": 567.06,
+      "absolute_difference": 0.004197297079826967,
+      "passed": true
+    },
+    {
+      "entry": "wave/beam_y_fx/drag_abs_max_kn",
+      "calculated": 75.08703180883006,
+      "reported": 75.09,
+      "absolute_difference": 0.002968191169941292,
+      "passed": true
+    },
+    {
+      "entry": "wave/beam_y_fx/inertia_abs_max_kn",
+      "calculated": 69.23312085502091,
+      "reported": 69.23,
+      "absolute_difference": 0.003120855020910085,
+      "passed": true
+    },
+    {
+      "entry": "wave/yellow_fx/drag_abs_max_kn",
+      "calculated": 249.57801892078794,
+      "reported": 249.58,
+      "absolute_difference": 0.0019810792120722454,
+      "passed": true
+    },
+    {
+      "entry": "wave/yellow_fx/inertia_abs_max_kn",
+      "calculated": 40.097897328277234,
+      "reported": 40.1,
+      "absolute_difference": 0.0021026717227670133,
+      "passed": true
+    },
+    {
+      "entry": "wave/red_fx/drag_abs_max_kn",
+      "calculated": 165.57473875757552,
+      "reported": 165.57,
+      "absolute_difference": 0.004738757575523778,
+      "passed": true
+    },
+    {
+      "entry": "wave/red_fx/inertia_abs_max_kn",
+      "calculated": 28.33710530259252,
+      "reported": 28.34,
+      "absolute_difference": 0.0028946974074806064,
+      "passed": true
+    },
+    {
+      "entry": "wave/red_fz/drag_abs_max_kn",
+      "calculated": 118.26767054112534,
+      "reported": 118.27,
+      "absolute_difference": 0.002329458874655188,
+      "passed": true
+    },
+    {
+      "entry": "wave/red_fz/inertia_abs_max_kn",
+      "calculated": 20.240789501851797,
+      "reported": 20.24,
+      "absolute_difference": 0.0007895018517984909,
+      "passed": true
+    },
+    {
+      "entry": "wave/beam_y_fz/drag_abs_max_kn",
+      "calculated": 3.366672339686133,
+      "reported": 3.37,
+      "absolute_difference": 0.00332766031386722,
+      "passed": true
+    },
+    {
+      "entry": "wave/beam_y_fz/inertia_abs_max_kn",
+      "calculated": 14.659928963800985,
+      "reported": 14.66,
+      "absolute_difference": 7.103619901549507e-05,
+      "passed": true
+    },
+    {
+      "entry": "wave/beam_x_fz/drag_abs_max_kn",
+      "calculated": 2.937141011932572,
+      "reported": 2.94,
+      "absolute_difference": 0.0028589880674281254,
+      "passed": true
+    },
+    {
+      "entry": "wave/beam_x_fz/inertia_abs_max_kn",
+      "calculated": 13.664381658052772,
+      "reported": 13.66,
+      "absolute_difference": 0.004381658052771797,
+      "passed": true
+    },
+    {
+      "entry": "wave/yellow_fy/drag_abs_max_kn",
+      "calculated": 28.49094586728733,
+      "reported": 28.49,
+      "absolute_difference": 0.0009458672873314811,
+      "passed": true
+    },
+    {
+      "entry": "wave/yellow_fy/inertia_abs_max_kn",
+      "calculated": 20.292872822778264,
+      "reported": 20.29,
+      "absolute_difference": 0.0028728227782650606,
+      "passed": true
+    },
+    {
+      "entry": "wave/yellow_fz/drag_abs_max_kn",
+      "calculated": 20.350675619490946,
+      "reported": 20.35,
+      "absolute_difference": 0.0006756194909449675,
+      "passed": true
+    },
+    {
+      "entry": "wave/yellow_fz/inertia_abs_max_kn",
+      "calculated": 14.49490915912733,
+      "reported": 14.49,
+      "absolute_difference": 0.004909159127329588,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/column_fx/drag_max_kn",
+      "calculated": 2052.422198423784,
+      "reported": 2052.42,
+      "absolute_difference": 0.00219842378373869,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/column_fx/drag_min_kn",
+      "calculated": -190.92985419749115,
+      "reported": -190.93,
+      "absolute_difference": 0.00014580250885387613,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/column_fx/inertia_max_kn",
+      "calculated": 545.4979858470616,
+      "reported": 545.5,
+      "absolute_difference": 0.00201415293838636,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/column_fx/inertia_min_kn",
+      "calculated": -545.4979858470616,
+      "reported": -545.5,
+      "absolute_difference": 0.00201415293838636,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fx/drag_max_kn",
+      "calculated": 398.95055536595737,
+      "reported": 398.95,
+      "absolute_difference": 0.0005553659573820369,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fx/drag_min_kn",
+      "calculated": -0.28646921657980695,
+      "reported": -0.29,
+      "absolute_difference": 0.003530783420193029,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fx/inertia_max_kn",
+      "calculated": 74.26432477096412,
+      "reported": 74.26,
+      "absolute_difference": 0.004324770964117874,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fx/inertia_min_kn",
+      "calculated": -74.26432477096412,
+      "reported": -74.26,
+      "absolute_difference": 0.004324770964117874,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fx/drag_max_kn",
+      "calculated": 590.6914770506764,
+      "reported": 590.69,
+      "absolute_difference": 0.0014770506763852609,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fx/drag_min_kn",
+      "calculated": -58.692461003048734,
+      "reported": -58.69,
+      "absolute_difference": 0.002461003048736643,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fx/inertia_max_kn",
+      "calculated": 38.17132146978266,
+      "reported": 38.17,
+      "absolute_difference": 0.0013214697826597899,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fx/inertia_min_kn",
+      "calculated": -38.17132146978266,
+      "reported": -38.17,
+      "absolute_difference": 0.0013214697826597899,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fx/drag_max_kn",
+      "calculated": 346.7882472410436,
+      "reported": 346.79,
+      "absolute_difference": 0.0017527589563997026,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fx/drag_min_kn",
+      "calculated": -49.60598831990374,
+      "reported": -49.61,
+      "absolute_difference": 0.004011680096262182,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fx/inertia_max_kn",
+      "calculated": 26.732292014494032,
+      "reported": 26.73,
+      "absolute_difference": 0.0022920144940314913,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fx/inertia_min_kn",
+      "calculated": -26.732292014494032,
+      "reported": -26.73,
+      "absolute_difference": 0.0022920144940314913,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fz/drag_max_kn",
+      "calculated": 35.432848799931236,
+      "reported": 35.43,
+      "absolute_difference": 0.002848799931236101,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fz/drag_min_kn",
+      "calculated": -247.70589088645968,
+      "reported": -247.71,
+      "absolute_difference": 0.004109113540323506,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fz/inertia_max_kn",
+      "calculated": 19.09449429606716,
+      "reported": 19.09,
+      "absolute_difference": 0.00449429606716123,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/red_fz/inertia_min_kn",
+      "calculated": -19.09449429606716,
+      "reported": -19.09,
+      "absolute_difference": 0.00449429606716123,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fz/drag_max_kn",
+      "calculated": 3.46755032685319,
+      "reported": 3.47,
+      "absolute_difference": 0.002449673146810216,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fz/drag_min_kn",
+      "calculated": -3.46755032685319,
+      "reported": -3.47,
+      "absolute_difference": 0.002449673146810216,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fz/inertia_max_kn",
+      "calculated": 13.485829556845738,
+      "reported": 13.49,
+      "absolute_difference": 0.00417044315426196,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_y_fz/inertia_min_kn",
+      "calculated": -13.485829556845738,
+      "reported": -13.49,
+      "absolute_difference": 0.00417044315426196,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_x_fz/drag_max_kn",
+      "calculated": 3.1374625680166424,
+      "reported": 3.14,
+      "absolute_difference": 0.002537431983357763,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_x_fz/drag_min_kn",
+      "calculated": -3.1374625680166424,
+      "reported": -3.14,
+      "absolute_difference": 0.002537431983357763,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_x_fz/inertia_max_kn",
+      "calculated": 12.81400059363161,
+      "reported": 12.81,
+      "absolute_difference": 0.004000593631609206,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/beam_x_fz/inertia_min_kn",
+      "calculated": -12.81400059363161,
+      "reported": -12.81,
+      "absolute_difference": 0.004000593631609206,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fy/drag_max_kn",
+      "calculated": 25.226931331133855,
+      "reported": 25.23,
+      "absolute_difference": 0.0030686688661454298,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fy/drag_min_kn",
+      "calculated": -25.22693130623637,
+      "reported": -25.23,
+      "absolute_difference": 0.0030686937636303924,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fy/inertia_max_kn",
+      "calculated": 17.19322785216088,
+      "reported": 17.19,
+      "absolute_difference": 0.0032278521608795074,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fy/inertia_min_kn",
+      "calculated": -17.19322785216088,
+      "reported": -17.19,
+      "absolute_difference": 0.0032278521608795074,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fz/drag_max_kn",
+      "calculated": 18.01923666509561,
+      "reported": 18.02,
+      "absolute_difference": 0.0007633349043878468,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fz/drag_min_kn",
+      "calculated": -18.01923664731169,
+      "reported": -18.02,
+      "absolute_difference": 0.0007633526883097375,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fz/inertia_max_kn",
+      "calculated": 12.28087703725777,
+      "reported": 12.28,
+      "absolute_difference": 0.0008770372577711072,
+      "passed": true
+    },
+    {
+      "entry": "wave_current/yellow_fz/inertia_min_kn",
+      "calculated": -12.28087703725777,
+      "reported": -12.28,
+      "absolute_difference": 0.0008770372577711072,
+      "passed": true
+    },
+    {
+      "entry": "current/Vertical column/drag_kn",
+      "calculated": 251.904,
+      "reported": 251.9,
+      "absolute_difference": 0.003999999999990678,
+      "passed": true
+    },
+    {
+      "entry": "current/Vertical column/inertia_kn",
+      "calculated": 0.0,
+      "reported": 0.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "entry": "current/Horizontal beam along y/drag_kn",
+      "calculated": 94.464,
+      "reported": 94.46,
+      "absolute_difference": 0.0040000000000048885,
+      "passed": true
+    },
+    {
+      "entry": "current/Horizontal beam along y/inertia_kn",
+      "calculated": 0.0,
+      "reported": 0.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "entry": "current/Yellow brace in y-z/drag_kn",
+      "calculated": 67.71750450215956,
+      "reported": 67.72,
+      "absolute_difference": 0.00249549784044234,
+      "passed": true
+    },
+    {
+      "entry": "current/Yellow brace in y-z/inertia_kn",
+      "calculated": 0.0,
+      "reported": 0.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "entry": "current/Red brace in x-z/drag_kn",
+      "calculated": 36.487783783783804,
+      "reported": 36.49,
+      "absolute_difference": 0.0022162162161976084,
+      "passed": true
+    },
+    {
+      "entry": "current/Red brace in x-z/inertia_kn",
+      "calculated": 0.0,
+      "reported": 0.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave/column_horizontal",
+      "calculated": 10.049205099682872,
+      "reported": 10.05,
+      "absolute_difference": 0.0007949003171283664,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave/beam_horizontal",
+      "calculated": 7.136076783798692,
+      "reported": 7.14,
+      "absolute_difference": 0.003923216201307866,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave/beam_vertical",
+      "calculated": 1.511045254622974,
+      "reported": 1.51,
+      "absolute_difference": 0.0010452546229740012,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave/yellow_horizontal",
+      "calculated": 40.19682039873149,
+      "reported": 40.2,
+      "absolute_difference": 0.0031796012685134656,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave/yellow_w_normal",
+      "calculated": 21.912163672484567,
+      "reported": 21.91,
+      "absolute_difference": 0.0021636724845670585,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave/red_combined_normal",
+      "calculated": 39.37072756437123,
+      "reported": 39.37,
+      "absolute_difference": 0.0007275643712318924,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/column_horizontal",
+      "calculated": 9.493723201421101,
+      "reported": 9.49,
+      "absolute_difference": 0.0037232014211010522,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/beam_horizontal",
+      "calculated": 8.440550604449898,
+      "reported": 8.44,
+      "absolute_difference": 0.0005506044498986284,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/beam_vertical",
+      "calculated": 1.5327389990900047,
+      "reported": 1.53,
+      "absolute_difference": 0.0027389990900046346,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/yellow_horizontal",
+      "calculated": 37.974892805684405,
+      "reported": 37.97,
+      "absolute_difference": 0.0048928056844061985,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/yellow_w_normal",
+      "calculated": 19.851799402200605,
+      "reported": 19.85,
+      "absolute_difference": 0.0017994022006035948,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/red_u_normal",
+      "calculated": 30.901441341473234,
+      "reported": 30.9,
+      "absolute_difference": 0.0014413414732352692,
+      "passed": true
+    },
+    {
+      "entry": "kc_wave_current/red_combined_normal",
+      "calculated": 36.728640275481524,
+      "reported": 36.73,
+      "absolute_difference": 0.0013597245184726603,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

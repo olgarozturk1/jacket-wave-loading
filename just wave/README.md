@@ -1,6 +1,6 @@
 # Waves only — Q1(a) and Q1(b)
 
-These are the eight wave-only member scripts, moved from the repository root without changing their calculations.
+These are the eight wave-only member scripts for the report's Tables 3 and 4. The red-diagonal script uses the global front-left-column origin, `x=(30/42)*(z+35)`.
 
 | Script | Member and force component |
 | --- | --- |
@@ -19,8 +19,9 @@ Open any script in Spyder and press Run. Each script is standalone. Install the 
 python -m pip install -r requirements.txt
 ```
 
-For the existing combined wave-only and current-only results summary, run `python part1_results.py` from the repository root.
+For the report-facing wave-only summary, run `python part1_results.py --case wave` from the repository root. Run `python verify_part1.py` to reproduce and check Tables 3–7. All separate wave-force entries agree with the 30 November draft at its printed precision.
 
 **Reporting status:** separate drag and inertia extrema are retained in the report. Total-force outputs and their associated phases/times remain provisional working calculations pending assessment of the integration treatment.
 
 See the [main README](../README.md) for the geometry, coordinates and integration assumptions, and the [structure viewer](https://jacket-structure-viewer.y655375436.chatgpt.site/) for the member directions. Wave-and-current calculations are in the separate [wave and current folder](../wave%20and%20current/README.md).
+
