@@ -1,8 +1,8 @@
-# Part 1 report-to-code check
+# Part 1 calculation notes
 
-Checked **1 December 2026** against Tables 3–7 in `Loading_Coursework_Group_Draft (1).pdf` (the 30 November draft; PDF pages 7–10, printed pages 5–8). All 16 member scripts were executed. Their separate drag/inertia extrema, four current-only calculations and explicitly defined KC diagnostics reproduce **all 75 checked entries to the report's displayed precision**. The zero-load rows follow the model exclusions described below.
+We calculate drag, inertia and KC for individual jacket members in waves, current, and combined waves and current. This page records the files, coordinates, fixed integration limits and numerical settings used for Tables 3–7 of our report.
 
-This is a reproduction check of the group's stated model. It does not establish that fixed-limit extrapolated linear loads equal loads integrated to the instantaneous water surface. **No integration limit, drag model, inertia coefficient or acceleration convention was changed in this check.**
+The main entry point is [part1_results.py](part1_results.py). It runs the member calculations and prints the separate force extrema and KC values. Part 2's whole-jacket calculation is in [jacket-load-explorer](https://github.com/olgarozturk1/jacket-load-explorer).
 
 ## Reproduce the results
 
@@ -11,10 +11,9 @@ From the repository root:
 ```sh
 python -m pip install -r requirements.txt
 python part1_results.py
-python verify_part1.py
 ```
 
-The summary executes the member scripts without opening their plot windows. Options are `--case wave`, `--case current`, `--case wave-current` and `--json output.json`. Run an individual member script to see its plots. The verifier saves calculated values, comparisons and source hashes in [results/part1_verified.json](results/part1_verified.json). Expected report entries in `verify_part1.py` are comparison targets; they are never substituted into the force calculations.
+The summary executes the member scripts without opening plot windows. Options are `--case wave`, `--case current`, `--case wave-current` and `--json output.json`. Individual scripts also display force-history plots. The optional result-comparison script is described at the end of this page.
 
 ## Report tables and source files
 
@@ -31,10 +30,10 @@ The summary executes the member scripts without opening their plot windows. Opti
 
 - **Table 5:** [part1c_current_only.py](part1c_current_only.py) evaluates the four nonzero current-only horizontal loads. Steady uniform current has zero inertia here.
 - **KC in Tables 3, 4 and 6:** `kc_diagnostics` in [part1_results.py](part1_results.py) evaluates the report's reference normal-velocity amplitudes. Details are below.
-- **Zero rows:** the x-aligned beam's x flow and the column's z flow are axial, and axial drag/inertia are excluded. The upper-beam undersides only touch the maximum linear crest; upper-beam loads are excluded in this baseline. These zeros are model consequences, not omitted nonzero numerical cases.
-- The independent whole-jacket direction/phase search in Part 2 is a separate calculation; these individual member maxima must not be added to obtain the jacket maximum.
+- **Zero rows:** the x-aligned beam's x flow and the column's z flow are axial, and we exclude axial drag/inertia. The upper-beam undersides only touch the maximum linear crest, giving zero wetted area in this baseline model.
+- In Part 2 we sum signed member loads at the same instant before searching for the jacket maximum. We do not add the separate Part 1 maxima.
 
-## Verified separate extrema
+## Separate force extrema
 
 Wave-only entries below are `max(abs(force))` over a complete cycle. Each term is maximised separately; these are not simultaneous drag and inertia values.
 
@@ -68,11 +67,11 @@ Wave-current entries preserve signs. In particular, the red diagonal's largest v
 
 ## Limits, coordinate origin and kinematics
 
-The seabed is z=-40 m; the lower beams/diagonal feet are z=-35 m. Upper diagonal attachments are z=+7 m, giving rise/span=42/30. Depth d must remain **40 m**, not 35 m.
+The water depth is d=40 m and the seabed is z=-40 m. Lower beams and diagonal feet are at z=-35 m. Upper diagonal attachments are at z=+7 m, giving rise/span=42/30.
 
 The global origin is the front-left column at SWL. The rising red diagonal is `(x,z)=(0,-35)` to `(30,+7)`, so **x=(30/42)(z+35)** in both wave-only and wave-current scripts. Its SWL crossing is at x=25 m. The falling front yellow diagonal is at x=0 and runs from `(0,0,+7)` to `(0,30,-35)`. Positive z is upwards.
 
-Phase is `theta=omega*t-k*x`; the global reference is `phi=omega*t` at x=0. Moving the origin changes the reported reference phase, not the full-cycle force extrema. The former red-only `x=(30/42)*z` reference is no longer used. Both red-diagonal coordinate maps are checked by the summary runner.
+Phase is `theta=omega*t-k*x`; the global reference is `phi=omega*t` at x=0. A change of origin shifts the reported reference phase while preserving full-cycle force extrema.
 
 | Contribution | Drag interval in z (m) | Inertia interval in z (m) |
 |---|---|---|
@@ -81,11 +80,15 @@ Phase is `theta=omega*t-k*x`; the global reference is `phi=omega*t` at x=0. Movi
 | Yellow diagonal, normal contribution from w | -35 to 0 | -35 to +6 |
 | Red diagonal, combined normal velocity | -35 to +6 | ax: -35 to 0; az: -35 to +6 |
 
-The lower y-beam is at z=-35 and x=0: its uniform line load is multiplied by its 30 m length. The lower x-beam is at z=-35 and is integrated over x=0 to 30 m. The red diagonal uses exact `dl=dz/sin(alpha)`; wave and wave-current yellow scripts retain the agreed rounded `dl/dz=1.23`. Current-only uses the exact submerged diagonal length `35/sin(alpha)`.
+The lower y-beam is at z=-35 and x=0: its uniform line load is multiplied by its 30 m length. The lower x-beam is at z=-35 and is integrated over x=0 to 30 m. We use `dl=dz/sin(alpha)` for the red diagonal and the rounded `dl/dz=1.23` for the wave and wave-current yellow scripts. Current-only uses the exact submerged diagonal length `35/sin(alpha)`.
 
 Wave-only uses a=6 m, k=0.043 /m, omega=0.628 rad/s. Wave-current holds the same local amplitude and absolute frequency, adds Uc=1.6 m/s in +x, and solves `(omega-k*Uc)^2=g*k*tanh(k*d)` on the positive-intrinsic-frequency branch. The scripts use 100 bisection iterations, giving k=0.03672575917955834 /m and sigma=0.5692387853127067 rad/s. Velocity amplitudes use `a*sigma`; inertia uses the linearised material acceleration with an additional sigma factor. The uniform steady current contributes to drag but not directly to inertia.
 
-Drag is signed (`Vn*abs(Vn)`). The separate normal-component approximation for the y-beam and yellow diagonal is retained. The red diagonal combines u and w in the same normal direction before evaluating drag. Full vector-speed coupling between independent normal directions is not used.
+Drag is signed (`Vn*abs(Vn)`). We use the separate normal-component approximation for the y-beam and yellow diagonal. The red diagonal combines u and w in the same normal direction before evaluating drag.
+
+For the front yellow diagonal, the positive normal in its plane is `(0,sin(alpha),cos(alpha))`. Vertical wave motion gives normal velocity `w*cos(alpha)`. Its normal force resolves as `Fy=Fn*sin(alpha)` and `Fz=Fn*cos(alpha)`; this contribution has no x component. Horizontal velocity u is already normal to this diagonal and produces Fx. We evaluate these two normal directions separately, neglecting coupling through the resultant normal speed. A coupled vector-drag law would include w in the speed multiplying the x-directed velocity, even though the w-only force has no x projection.
+
+For the red diagonal, the in-plane normal is `(sin(alpha),0,-cos(alpha))`. The combined normal velocity is `u*sin(alpha)-w*cos(alpha)`. We calculate its signed normal drag before resolving it into x and z components.
 
 ## KC definitions
 
@@ -103,7 +106,7 @@ Drag is signed (`Vn*abs(Vn)`). The separate normal-component approximation for t
 
 Wave-only uses `Tr=2*pi/0.628=10.005072... s`. Following the report's explicit Table 6 convention, wave-current KC uses nominal T=10 s and **excludes the steady current** from the oscillatory amplitude. The wave-current force histories still cover `2*pi/omega`. Steady current alone has no finite wave-period KC. The red u-only diagnostic is not the combined-normal KC used in Tables 3–4.
 
-## Actual numerical settings
+## Numerical settings
 
 Spatial integration uses the composite trapezoidal rule, either pairwise sums or endpoint half-weights. The same settings apply to wave and wave-current scripts.
 
@@ -116,12 +119,18 @@ Spatial integration uses the composite trapezoidal rule, either pairwise sums or
 | Yellow diagonal Fx | 4,001 on each interval | 8,001, including both endpoints |
 | Yellow diagonal Fy/Fz | 20,001 on each interval | 100,001, endpoint excluded |
 
-These are sampled extrema, not a continuous optimiser. The coarsest phase spacing is 0.045 degrees. The audit checks reproduction of the printed table precision; it is not a full convergence or physical-model uncertainty study.
+We obtain extrema from the sampled histories. The coarsest phase spacing is 0.045 degrees. The saved result comparisons test agreement at the table's printed precision; they are not a full convergence or model-uncertainty study.
 
-## What is not verified as a final report result
+## Interpretation of the fixed limits
 
-Individual scripts still display working `Fd+Fi` histories and phases. Their arithmetic is checked, but **the report-facing summary omits total-force maxima and associated phases** because the prescribed component-specific cutoffs do not represent one common instantaneous wetted member. They must not be presented as fully assessed physical total-load maxima.
+The report and summary give separate drag and inertia extrema. Individual scripts also display `Fd+Fi` histories and phases, but the component-specific cutoffs do not represent one common instantaneous wetted member. We therefore do not use these histories as physical total-load maxima.
 
-At the yellow-brace crest, w=0 and vertical acceleration points downward. The fixed +6 m inertia integral therefore gives -20.29 kN in y and -14.49 kN in z for waves alone. The positive half-cycle peaks have equal magnitude in this fixed-limit model, but at the trough they include an artificially wetted region above the true surface. Reporting peak magnitudes does not remove that limitation. Any moving-waterline comparison must be computed as a separate, explicitly labelled model.
+At the yellow-brace crest, w=0 and vertical acceleration points downward. The fixed +6 m inertia integral gives -20.29 kN in y and -14.49 kN in z for waves alone. The positive half-cycle peaks have equal magnitude in this fixed-limit model, but at the trough they include an artificially wetted region above the true surface. Reporting peak magnitudes does not remove that limitation.
 
-The structure viewer is a geometry/projection aid, not the force solver or an independent numerical validation. None of these checks establishes consistency with Part 2's moving-waterline model; the report should state that modelling difference explicitly.
+Part 2 uses the instantaneous local waterline for both drag and inertia, so it is a different wetting model. The structure viewer illustrates geometry and projections; it does not calculate load maxima.
+
+## Result checks
+
+From the repository root, `python verify_part1.py` runs all 16 member scripts, compares 75 force/KC entries with the report values, and saves [the results and source hashes](results/part1_verified.json). The saved run agrees with the report's displayed precision. Expected values in the check script are comparison targets, not inputs to the force calculations.
+
+The checks also confirm finite force histories, `Fd+Fi` arithmetic and the red-diagonal coordinate mapping. Agreement with the report is a numerical consistency check under the assumptions above, rather than independent validation of the physical model.
